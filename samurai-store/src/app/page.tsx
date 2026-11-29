@@ -29,6 +29,7 @@ export default function Home() {
 
   const searchParams = useSearchParams();
   const message =
+    searchParams.get('submitted') ? 'お問い合わせを送信しました。ご返信までしばらくお待ちください。' :
     searchParams.get('registered') ? '会員登録が完了しました。' :
     searchParams.get('logged-in') ? 'ログインしました。' :
     searchParams.get('logged-out') ? 'ログアウトしました。' :
