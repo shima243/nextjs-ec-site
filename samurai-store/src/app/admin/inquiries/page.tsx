@@ -27,12 +27,12 @@ export default async function InquiryPage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-center">お問い合わせ一覧</h1>
-      <div className="flex justify-end mb-4">
-        <Link href="/admin/inquiries/register" className="bg-indigo-500 hover:bg-indigo-600 text-white py-2 px-4 rounded-sm font-semibold">
-          お問い合わせ登録
+      <div className="mb-4">
+        <Link href="/admin/products" className="text-indigo-600 hover:text-indigo-700">
+          ←商品一覧ページに戻る
         </Link>
       </div>
+      <h1 className="text-center">お問い合わせ一覧</h1>
 
       <div className="shadow-lg rounded-lg overflow-hidden">
         <table className="min-w-full leading-normal">
