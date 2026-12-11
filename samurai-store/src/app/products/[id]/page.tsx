@@ -6,6 +6,7 @@ import { type ProductData } from '@/types/product';
 import { type ReviewsResponse } from '@/types/review';
 import { isLoggedIn } from '@/lib/auth';
 import CartControls from '@/app/products/[id]/CartControls';
+import FavoriteControls from '@/app/products/[id]/FavoriteControls';
 import ReviewControls from '@/app/products/[id]/ReviewControls';
 
 // 商品データの型定義
@@ -139,9 +140,7 @@ export default async function ProductDetailPage(props: ProductDetailPageProps) {
               />
     )}
             {loggedIn && (
-              <div className="mt-4">
-                <button className="text-teal-800 hover:underline">&#9825; お気に入り追加</button>
-              </div>
+      <FavoriteControls productId={product.id} />
             )}
           </div>
         </div>
