@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
       httpOnly: true, // JavaScriptからのアクセスを禁止（XSS対策）
       // secureは本番環境のみtrueにする
       secure: process.env.NODE_ENV === 'production', // 暗号化されたHTTPSでのみ送信（盗聴リスク低減）
-      sameSite: 'strict', // 外部サイトからのトップレベルGET遷移で送信できるようにする
+      sameSite: 'lax', // 外部サイトからのトップレベルGET遷移で送信できるようにする
       // maxAgeは秒単位
       maxAge: 60 * 60, // 有効期限（1時間）
       path: '/', // 全てのパスでクッキーを利用可能にする

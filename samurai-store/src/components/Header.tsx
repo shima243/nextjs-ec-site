@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState, useEffect, useRef } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { useCart } from '@/hooks/useCart';
 import { type AuthUser } from '@/lib/auth';
 
@@ -26,7 +26,12 @@ export default function Header({ user }: HeaderProps) {
   // 表示用のカート数量（初期値は0）
   const [displayQuantity, setDisplayQuantity] = useState(0);  
 
+  const pathname = usePathname();
   const searchParams = useSearchParams();
+  const queryString = searchParams.toString();
+  const loginHref = pathname === '/login'
+    ? '/login'
+    : `/login?redirect=${encodeURIComponent(`${pathname}${queryString ? `?${queryString}` : ''}`)}`;
   const perPage = searchParams.get('perPage') || '16';
   const sort = searchParams.get('sort') || 'new';
   const keyword = searchParams.get('keyword') || '';
@@ -122,7 +127,7 @@ export default function Header({ user }: HeaderProps) {
                 </>
               ) : (
                 <>
-                  <Link href="/login" onClick={closeMenu} className={menuItemStyle}>
+                  <Link href={loginHref} onClick={closeMenu} className={menuItemStyle}>
                     ログイン
                   </Link>
                   <Link href="/register" onClick={closeMenu} className={menuItemStyle}>
