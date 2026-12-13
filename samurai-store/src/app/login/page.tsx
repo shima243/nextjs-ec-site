@@ -51,7 +51,13 @@ export default function LoginPage() {
         if (data.isAdmin) { // 管理者のログイン時
           router.push('/admin/products');
         } else if (redirect) { // 保護ページからのリダイレクト
-          router.replace(redirect);
+          const destination = new URL(redirect, window.location.origin);
+          if (destination.pathname === '/account/favorites' || destination.pathname === '/order-confirm') {
+            destination.searchParams.set('logged-in', '1');
+            router.replace(`${destination.pathname}${destination.search}${destination.hash}`);
+          } else {
+            router.replace(redirect);
+          }
         } else { // 通常のログイン時
           router.push('/?logged-in=1');
         }

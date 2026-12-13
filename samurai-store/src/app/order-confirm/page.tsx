@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useCart, CartItem } from '@/hooks/useCart';
 import CartItemCard from '@/components/CartItemCard';
 
@@ -12,6 +13,8 @@ const SHIPPING_COST = 500; // 500円固定とする
 // 注文確認ページ
 export default function OrderConfirmPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const loggedIn = searchParams.get('logged-in') === '1';
   const { cartItems, totalPrice } = useCart(); // カート情報と制御関数を取得
   const finalPrice = totalPrice + SHIPPING_COST; // 送料込みの最終的な合計金額
 
@@ -57,6 +60,13 @@ export default function OrderConfirmPage() {
   return (
     <main className="container mx-auto px-4 py-8">
       <h1 className="text-center mb-6">ご注文内容の確認</h1>
+
+      {loggedIn && (
+        <p role="status" className="mb-4 bg-green-100 p-3 text-center text-green-800 shadow-md">
+          ログインしました。
+        </p>
+      )}
+
       {errorMessage && (
         <p className="text-red-600 text-center mb-4">{errorMessage}</p>
       )}

@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { useCart } from '@/hooks/useCart';
 
 type Favorite = {
@@ -58,6 +59,8 @@ async function getErrorMessage(response: Response, fallback: string): Promise<st
 
 export default function FavoritesPage() {
   const { addItem, isInCart } = useCart();
+  const searchParams = useSearchParams();
+  const loggedIn = searchParams.get('logged-in') === '1';
   const [favorites, setFavorites] = useState<Favorite[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [busyFavoriteId, setBusyFavoriteId] = useState<number | null>(null);
@@ -118,6 +121,12 @@ export default function FavoritesPage() {
         ← マイページに戻る
       </Link>
       <h1 className="my-6 text-center">お気に入り一覧</h1>
+
+      {loggedIn && (
+        <p role="status" className="mb-4 bg-green-100 p-3 text-center text-green-800 shadow-md">
+          ログインしました。
+        </p>
+      )}
 
       {error && <p role="alert" className="mb-4 text-red-600">{error}</p>}
 
