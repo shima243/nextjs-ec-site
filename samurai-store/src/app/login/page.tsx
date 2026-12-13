@@ -52,7 +52,12 @@ export default function LoginPage() {
           router.push('/admin/products');
         } else if (redirect) { // 保護ページからのリダイレクト
           const destination = new URL(redirect, window.location.origin);
-          if (destination.pathname === '/account/favorites' || destination.pathname === '/order-confirm') {
+          if (
+            destination.pathname === '/' ||
+            destination.pathname === '/account/favorites' ||
+            destination.pathname === '/order-confirm'
+          ) {
+            destination.searchParams.delete('logged-out');
             destination.searchParams.set('logged-in', '1');
             router.replace(`${destination.pathname}${destination.search}${destination.hash}`);
           } else {
