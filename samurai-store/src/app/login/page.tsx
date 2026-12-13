@@ -4,11 +4,23 @@ import { useState } from 'react';
 import { useRouter , useSearchParams} from 'next/navigation';
 import Link from 'next/link'; // 会員登録ページへのリンク用
 
+function getInternalRedirectPath(value: string | null): string | null {
+  if (!value) return null;
+
+  try {
+    const url = new URL(value, 'https://samurai-store.invalid');
+    if (url.origin !== 'https://samurai-store.invalid') return null;
+    return `${url.pathname}${url.search}${url.hash}`;
+  } catch {
+    return null;
+  }
+}
+
 // ログインページ
 export default function LoginPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirect = searchParams.get('redirect');  
+  const redirect = getInternalRedirectPath(searchParams.get('redirect'));
   const [errorMessage, setErrorMessage] = useState(''); // エラーメッセージ
 
   // フォーム送信時のイベントハンドラ
@@ -39,13 +51,18 @@ export default function LoginPage() {
         if (data.isAdmin) { // 管理者のログイン時
           router.push('/admin/products');
         } else if (redirect) { // 保護ページからのリダイレクト
-          router.replace(redirect);
+          const destination = new URL(redirect, window.location.origin);
+          if (destination.pathname === '/account/favorites' || destination.pathname === '/order-confirm') {
+            destination.searchParams.set('logged-in', '1');
+            router.replace(`${destination.pathname}${destination.search}${destination.hash}`);
+          } else {
+            router.replace(redirect);
+          }
         } else { // 通常のログイン時
           router.push('/?logged-in=1');
         }
         router.refresh(); // ヘッダー更新のためWebページを再読み込み
       } else { // ログイン失敗時はエラー情報を表示
-        const data = await res.json();
         setErrorMessage(data.message || 'ログインに失敗しました。');
       }
     } catch {
