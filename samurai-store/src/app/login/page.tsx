@@ -45,7 +45,6 @@ export default function LoginPage() {
         }
         router.refresh(); // ヘッダー更新のためWebページを再読み込み
       } else { // ログイン失敗時はエラー情報を表示
-        const data = await res.json();
         setErrorMessage(data.message || 'ログインに失敗しました。');
       }
     } catch {
